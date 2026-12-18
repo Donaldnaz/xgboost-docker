@@ -1,0 +1,13 @@
+{
+  "transactions": [
+    {
+      "TransactionID": "txn_9001",
+      "MerchantID": "M_042",
+      "Amount": 1240.5,
+      "HourOfDay": 2,
+      "DayOfWeek": 5,
+      "IsFestiveDate": 1,
+      "MerchantFraudRateSmoothed": 0.018
+    }
+  ]
+}
