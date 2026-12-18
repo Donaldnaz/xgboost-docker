@@ -1,0 +1,24 @@
+artifact_path: s3://sagemaker-us-east-1-920375856513/workspaces/default/1/models/m-3006d8e77385487096845ff9442a0b51/artifacts
+flavors:
+  python_function:
+    env:
+      conda: conda.yaml
+      virtualenv: python_env.yaml
+    loader_module: mlflow.sklearn
+    model_path: model.skops
+    predict_fn: predict
+    python_version: 3.13.18
+  sklearn:
+    code: null
+    pickled_model: model.skops
+    serialization_format: skops
+    sklearn_version: 1.9.1
+    skops_trusted_types:
+    - sklearn.neural_network._stochastic_optimizers.AdamOptimizer
+mlflow_version: 3.18.0
+model_id: m-3006d8e77385487096845ff9442a0b51
+model_size_bytes: 115989
+model_uuid: m-3006d8e77385487096845ff9442a0b51
+prompts: null
+run_id: fe131b8e30274fdaad8d7eb8271214d1
+utc_time_created: '2026-12-18 10:02:36.548837'
