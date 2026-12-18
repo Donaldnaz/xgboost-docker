@@ -2,16 +2,11 @@
 
 An XGBoost fraud detection system trained in Amazon SageMaker and deployed to AWS Lambda as a container.
 
-Kaggle transaction data is cleaned with pandas and NumPy. scikit-learn splits the data and scores the model with ROC-AUC and PR-AUC. XGBoost learns the classifier in SageMaker. The saved model is baked into a Docker image, pushed to Amazon ECR, and invoked through Lambda for real-time fraud scores.
+Kaggle transaction data lands in Amazon S3, then pandas, NumPy, and scikit-learn clean it and score the holdout. Amazon SageMaker trains XGBoost and compares it with an ANN, with runs tracked in MLflow. The model is baked into a Lambda container, pushed to Amazon ECR, and called through API Gateway for a real-time fraud score.
 
-```text
-Kaggle CSV
-    -> pandas / NumPy cleaning
-    -> scikit-learn split and metrics
-    -> XGBoost training in Amazon SageMaker
-    -> artifacts/model.ubj
-    -> Docker image -> Amazon ECR -> AWS Lambda
-```
+## Architecture
+
+![AWS end-to-end fraud detection architecture](docs/architecture.png)
 
 ## Stack
 
@@ -22,7 +17,9 @@ Kaggle CSV
 ## Project structure
 
 ```text
-xgboost-docker/
+xgboost-fraud-detection/
+├── docs/
+│   └── architecture.png             # end-to-end AWS architecture
 ├── data/
 │   └── raw/                         # gitignored Kaggle CSV
 │       └── .gitkeep
